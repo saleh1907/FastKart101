@@ -1,7 +1,10 @@
 using FastKart101.Context;
+using FastKart101.Abstraction;
+using FastKart101.Abstraction.Services;
 using FastKart101.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using FastKart101.Migrations.Abstraction;
 
 namespace FastKart101
 {
@@ -13,6 +16,8 @@ namespace FastKart101
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddScoped<IEmailService, EmailService>();
             builder.Services.AddDbContext<AppDbContext>(option =>
             {
 
